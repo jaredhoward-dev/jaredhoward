@@ -10,7 +10,7 @@ covers the website (GitHub Pages) side of the same Route 53 zone.
 managed, standards-based (IMAP/SMTP) email provider. We deliberately chose a
 managed host over self-hosting:
 
-- A primary identity address (`jh@jaredhoward.com`) is the worst thing to
+- A primary identity address (`jared@jaredhoward.com`) is the worst thing to
   lose; managed hosting gives near-perfect deliverability and zero ops.
 - Migadu's **Micro plan (~$19/yr)** allows **unlimited addresses, aliases,
   domains, and catch-all** — pricing is gated on daily message *volume*, not
@@ -126,13 +126,15 @@ Type: SRV    Name: _imaps._tcp.jaredhoward.com       -> 0 1 993 imap.migadu.com.
 
 Done in the Migadu admin panel, not in Route 53:
 
-- **Mailbox:** create the real mailbox (e.g. `jh@jaredhoward.com`) with a
-  strong password / app password.
-- **Aliases:** add as many alias addresses as you like (all deliver to the
-  mailbox). Unlimited on every plan.
-- **Catch-all:** enable a catch-all so any not-yet-defined prefix
-  (`anything@jaredhoward.com`) still lands in the mailbox — this is the
-  "infinite prefixes" behavior.
+- **Mailboxes (two):** `jared@jaredhoward.com`, the published address, and
+  `ops@jaredhoward.com`, which receives vendor logins, alerts and reports.
+  Each has a strong password.
+- **Aliases:** every other address is an alias to `ops@jaredhoward.com`
+  (`postmaster@`, `privacy@`, `support@`, `contact@`, `dev@`, one per vendor
+  login). Unlimited on every plan. Add the alias before the address is used.
+- **No catch-all and no forwarding (2026-12-03):** mail to an undefined
+  address bounces, which keeps spam off; a forward would resend each message
+  and count against the plan's daily outgoing limit.
 - **Identities:** to *send as* an alias, add it as an identity.
 
 **Current state (2026-09-18):** `jared@jaredhoward.com` exists and is the
@@ -148,7 +150,7 @@ actually exist" is logged in [`legal-status.md`](./legal-status.md).
 ```
 IMAP:  imap.migadu.com   port 993  (SSL/TLS)
 SMTP:  smtp.migadu.com   port 465  (SSL/TLS)   [or 587 STARTTLS]
-User:  the full address (e.g. jh@jaredhoward.com)
+User:  the full address (e.g. jared@jaredhoward.com)
 Pass:  the mailbox password / app password
 ```
 
@@ -157,7 +159,7 @@ Pass:  the mailbox password / app password
 1. Migadu admin → Domains → diagnostics all green (verify, MX, SPF, DKIM).
 2. `dig MX jaredhoward.com +short` → shows `aspmx1/aspmx2.migadu.com`.
 3. `dig TXT jaredhoward.com +short` → shows the `v=spf1 ... migadu` record.
-4. Send a test message to `jh@jaredhoward.com` from an external account; reply
+4. Send a test message to `jared@jaredhoward.com` from an external account; reply
    from it. Then run it through <https://www.mail-tester.com> — aim for 10/10
    (confirms SPF, DKIM, DMARC all pass).
 
