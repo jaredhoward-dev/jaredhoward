@@ -32,7 +32,14 @@
 	</header>
 
 	<div class="post-content">
-		<p><em>Effective: May 14, 2026. Last reviewed: May 14, 2026.</em></p>
+		<p><em>Effective: December 4, 2026. Last reviewed: December 4, 2026.</em></p>
+
+		<p>
+			<strong>What changed on December 4, 2026:</strong> Section 4 now names our current email
+			provider, Migadu-Mail GmbH in Switzerland, which has handled email to our published contact
+			address since that address moved to our own domain. It replaces Google LLC (Gmail), which no
+			longer receives that email.
+		</p>
 
 		<p>
 			This Privacy Policy explains how Jared Howard, a sole proprietor based in Virginia
@@ -224,8 +231,8 @@
 				Microsoft Corporation) — hosts the marketing site you are reading now.
 			</li>
 			<li>
-				<strong>Email and support.</strong> Google LLC (via Gmail) — receives and stores emails to
-				and from our published contact address.
+				<strong>Email and support.</strong> Migadu-Mail GmbH (Switzerland) — receives and stores
+				emails to and from our published contact address.
 			</li>
 		</ul>
 		<p>
