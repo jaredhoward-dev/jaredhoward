@@ -177,6 +177,11 @@ quarterly while pre-launch, then annually):
 
 - [ ] **Sub-processor list.** Add named vendors as they're selected;
   remove or replace as the stack changes (Privacy §4).
+  2026-12-04: the email entry named Google LLC (Gmail), but mail for
+  `@jaredhoward.com` is hosted by Migadu and is not forwarded to Gmail
+  (confirmed by the owner). §4 now names Migadu-Mail GmbH (Switzerland),
+  with the Effective date moved and a change summary at the top of the
+  page, per §10.
 - [ ] **Effective date / last-reviewed date.** Update "Last reviewed" on
   each page each time you skim the page, even if no edit is made.
   Update "Effective" only on material changes.
