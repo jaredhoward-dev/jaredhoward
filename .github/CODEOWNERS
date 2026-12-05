@@ -16,13 +16,12 @@
 /SECURITY.md                            @jaredhowardza
 /.pre-commit-config.yaml                @jaredhowardza
 
-# Legal pages — load-bearing per docs/legal-status.md; don't merge edits
+# Legal pages — load-bearing per private:docs/legal-status.md; don't merge edits
 # to these without going through the tracker.
 /content/terms.md                       @jaredhowardza
 /content/privacy.md                     @jaredhowardza
 /content/refunds.md                     @jaredhowardza
 /content/contact.md                     @jaredhowardza
-/docs/legal-status.md                   @jaredhowardza
 
 # Claude tooling
 /.claude/                               @jaredhowardza

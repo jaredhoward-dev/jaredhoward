@@ -51,7 +51,7 @@ Invoke from a Claude Code session as `/audit/<name>`.
 
 The **secrets**, **xss**, and **deps** commands delegate to the `repo-security-auditor` agent (under `.claude/agents/`). That agent has this repo's actual trust boundaries baked in (deployed bundle ↔ browser, repo ↔ git history, CI ↔ Pages, Claude tooling ↔ repo).
 
-The **cookie-consent**, **third-party-data-flows**, **gdpr**, **data-export-completeness**, **account-deletion-completeness**, and **accessibility** commands delegate to the `compliance-auditor` agent — it knows the legal-page commitments and the `docs/legal-status.md` tracker.
+The **cookie-consent**, **third-party-data-flows**, **gdpr**, **data-export-completeness**, **account-deletion-completeness**, and **accessibility** commands delegate to the `compliance-auditor` agent — it knows the legal-page commitments and the `private:docs/legal-status.md` tracker.
 
 The **infra** and **cost-controls** commands are no-ops and respond inline.
 
@@ -72,7 +72,7 @@ These are for per-PR / pre-deploy enforcement; the audit commands here are for p
 - **Before a Stripe risk-review request** — `/audit/all`. The site is the business URL; fix Critical / High before re-submitting.
 - **After adding any third-party script / font / pixel / iframe to a component** — `/audit/cookie-consent` + `/audit/third-party-data-flows` (and update `src/routes/privacy/+page.svelte` §4 in the same change).
 - **After editing `.github/workflows/`** — `/audit/secrets` (catches new secret references) + `/audit/deps` (catches new un-pinned action refs).
-- **Periodically (quarterly while pre-launch, per `docs/legal-status.md`)** — `/audit/all` to catch slow-moving drift.
+- **Periodically (quarterly while pre-launch, per `private:docs/legal-status.md`)** — `/audit/all` to catch slow-moving drift.
 
 ## What's intentionally not here
 

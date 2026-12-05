@@ -42,8 +42,8 @@ These are hand-written Svelte pages under `src/routes/`, each an `<article class
 
 **Hard rules when polishing a legal page:**
 
-- Do not change the meaning of any clause. Wording is load-bearing per `docs/legal-status.md`.
-- If you bump "Last reviewed", read `docs/legal-status.md "Maintenance rhythm"` to understand what "review" means here.
+- Do not change the meaning of any clause. Wording is load-bearing per `private:docs/legal-status.md`.
+- If you bump "Last reviewed", read `private:docs/legal-status.md "Maintenance rhythm"` to understand what "review" means here.
 - Cross-references between the four legal pages (Terms §X → Refunds §Y, etc.) must continue to resolve. A polish that renumbers sections is a `/safe-edit` task, not a polish — refuse and surface.
 - Do not strip the homepage services section's alignment with Terms §1. If your polish touches `src/routes/+page.svelte`'s services list, re-read Terms §1 and confirm the wording still matches.
 
@@ -135,7 +135,7 @@ End by handing back. **Never run `git commit`.** The operator reviews the diff (
 
 ## When you should refuse
 
-- The target is a legal page (`src/routes/{terms,privacy,refunds,contact}/+page.svelte`) and the requested polish would renumber sections or change clause wording. Refuse and surface — that's a `/safe-edit` task, not a polish, per `docs/legal-status.md`.
+- The target is a legal page (`src/routes/{terms,privacy,refunds,contact}/+page.svelte`) and the requested polish would renumber sections or change clause wording. Refuse and surface — that's a `/safe-edit` task, not a polish, per `private:docs/legal-status.md`.
 - The polish would add an external network call (CDN, font, tracker, form-handler). Refuse and surface — that's a policy change.
 - You can't read the target file, or `pnpm build` is already failing on `main` (something else is broken — fix that first).
 

@@ -5,7 +5,7 @@
 	// Policy for the "Jared Howard Social Publisher" developer apps (YouTube,
 	// TikTok, Meta, X, Bluesky, LinkedIn). Linked from the app listings, from
 	// Privacy §1 and from /social/terms/, not from the nav. Changes go through
-	// docs/legal-status.md like the other legal pages.
+	// private:docs/legal-status.md like the other legal pages.
 	const sections = [
 		{ id: 'what-it-is', label: '1. What it is' },
 		{ id: 'what-it-accesses', label: '2. What it accesses' },

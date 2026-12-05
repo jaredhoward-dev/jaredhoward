@@ -6,7 +6,7 @@
 	// stops being a column and the block flows inline after the prose, reading
 	// in roughly its old position.
 	// NOTE: the UEI/CAGE rows go into this same <dl class="capability-data">
-	// once SAM.gov registration completes — see docs/sam-gov-checklist.md.
+	// once SAM.gov registration completes — see private:docs/sam-gov-checklist.md.
 	//
 	// This page is titled "Experience" for a general audience, but it *is* the
 	// federal capability statement: the corporate-data rail, the NAICS codes and

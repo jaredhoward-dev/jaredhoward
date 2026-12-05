@@ -5,7 +5,7 @@
 	// The "Data deletion instructions URL" for the Social Publisher developer
 	// apps (Meta asks for one by name). Linked from /social/privacy/ and
 	// /social/terms/, not from the nav. Changes go through
-	// docs/legal-status.md like the other legal pages.
+	// private:docs/legal-status.md like the other legal pages.
 	const sections = [
 		{ id: 'remove-the-app', label: '1. Remove the app' },
 		{ id: 'what-happens-next', label: '2. What happens next' },

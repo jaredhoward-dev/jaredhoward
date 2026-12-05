@@ -16,7 +16,7 @@ Polish the UI/UX of `$ARGUMENTS` using the `ui-polisher` agent.
 
 **Wrong fit — tell the user and stop:**
 
-- A legal page (`src/routes/terms/`, `privacy/`, `refunds/`, `contact/`) where the requested polish would renumber sections or change clause wording. That's a `/safe-edit` task, not a polish — refer the user, per `docs/legal-status.md`.
+- A legal page (`src/routes/terms/`, `privacy/`, `refunds/`, `contact/`) where the requested polish would renumber sections or change clause wording. That's a `/safe-edit` task, not a polish — refer the user, per `private:docs/legal-status.md`.
 - A request that's really a feature, not a polish — "add a contact form" needs a functionality plan, not the polish agent.
 - An asks-for-everything sweep ("polish all the pages"). Pick one and tell the user to invoke this command again for the next.
 - A polish that would add a third-party network call (CDN, font, tracker, form-handler). That's a policy change — surface, refuse, and refer the user to the Privacy page (`src/routes/privacy/`).
@@ -45,7 +45,7 @@ If the argument is empty or "audit", list the candidate pages with a one-line "w
 
    Spawn the `ui-polisher` agent with a prompt like:
 
-   > "Polish the UI/UX of `<resolved file path>`. The user's stated intent was: `<the original argument string>`. Follow your agent spec: audit, plan, edit, verify with `pnpm build`, report. Do not commit. If the target is a legal page and the polish would renumber sections or change clause wording, refuse — that's a `/safe-edit` task per `docs/legal-status.md`."
+   > "Polish the UI/UX of `<resolved file path>`. The user's stated intent was: `<the original argument string>`. Follow your agent spec: audit, plan, edit, verify with `pnpm build`, report. Do not commit. If the target is a legal page and the polish would renumber sections or change clause wording, refuse — that's a `/safe-edit` task per `private:docs/legal-status.md`."
 
    The agent's spec covers the pattern library, the verify step, and the refuse cases. Trust it.
 

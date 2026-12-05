@@ -49,8 +49,8 @@ For each classification, list the docs that the rule says to touch:
 | Feature / behaviour | The relevant note under `docs/` (`docs/smooth-transitions.md`), or a new doc if the feature is large enough |
 | Site config / build | `docs/run-locally.md`, `docs/domain-setup.md` (for CNAME / `site.url`), `CLAUDE.md` (Stack at a glance) |
 | CI / tooling | `CLAUDE.md` (Where to look), `.claude/README.md` if the change touches the agents / commands |
-| Legal-page change | `docs/legal-status.md` is *mandatory* — bump the relevant section's status, add to the round-N items list if it's a substantive draft change, update "Last reviewed" on the affected page itself |
-| Privacy posture | `src/routes/privacy/+page.svelte` §4 (sub-processors) and §8 (analytics statement) are mandatory — see also the privacy commitments tracked in `docs/legal-status.md` |
+| Legal-page change | `private:docs/legal-status.md` is *mandatory* — bump the relevant section's status, add to the round-N items list if it's a substantive draft change, update "Last reviewed" on the affected page itself |
+| Privacy posture | `src/routes/privacy/+page.svelte` §4 (sub-processors) and §8 (analytics statement) are mandatory — see also the privacy commitments tracked in `private:docs/legal-status.md` |
 | Convention | `CLAUDE.md` (or the relevant `.claude/agents/*.md` if it's a review-time rule) |
 | Decision / trade-off | A short note added to the relevant `docs/<feature>.md`, or a new file under `docs/` if it's cross-cutting |
 

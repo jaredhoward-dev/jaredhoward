@@ -28,7 +28,7 @@
 - [ ] No third-party script / font / pixel / iframe added without a matching update to the Privacy page (`src/routes/privacy/`) (§4 and §8 commit the site to staying first-party only)
 - [ ] No tracker / analytics / chat widget loaded on page load (consent gate or first-party only)
 - [ ] No secret, API token, or private email address committed in components, styles, or config
-- [ ] Legal-page edits run through `docs/legal-status.md` (Effective / Last reviewed updated where required; cross-references still resolve)
+- [ ] Legal-page edits run through `private:docs/legal-status.md` (Effective / Last reviewed updated where required; cross-references still resolve)
 - [ ] `pnpm build` prerenders all routes; internal links still resolve (no dead anchors to `/terms/`, `/privacy/`, `/refunds/`, `/contact/`)
 - [ ] If `static/CNAME` or the site `url` (`src/lib/site.ts`) changed, `docs/domain-setup.md` was followed and re-verified
 

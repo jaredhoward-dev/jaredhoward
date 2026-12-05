@@ -171,7 +171,7 @@ main.page {
 }
 /* Nested in the rail card, the data block drops its own surface — one card, not
    two. It keeps the class because the UEI/CAGE rows land here after SAM.gov
-   registration (docs/sam-gov-checklist.md). */
+   registration (private:docs/sam-gov-checklist.md). */
 .rail-card .capability-data {
   border-radius: 0;
   background: none;

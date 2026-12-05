@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // The landing page's conversion path and the site's published contact address.
-// Both were changed deliberately (see docs/legal-status.md → "Change log — copy
+// Both were changed deliberately (see private:docs/legal-status.md → "Change log — copy
 // pass, 2026-09-06") and both are the kind of thing a later restyle silently
 // reverts: a button reintroduced "for balance", an address copy-pasted from an
 // old draft. `pnpm check` and Vitest cannot see either.
