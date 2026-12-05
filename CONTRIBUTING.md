@@ -36,7 +36,7 @@ Scope is the area you're touching (e.g. `routes`, `content`, `static`, `ci`, `do
 
 ## Docs (and tests) are part of the change
 
-Per the rule in `CLAUDE.md`: every PR that touches non-trivial code also updates the relevant doc in the same diff, and adds/updates a Vitest `*.test.ts` when the change has a testable unit (e.g. `src/lib/` logic). The discipline reduces to keeping `docs/` and — for changes that touch legal pages — `docs/legal-status.md` honest.
+Per the rule in `CLAUDE.md`: every PR that touches non-trivial code also updates the relevant doc in the same diff, and adds/updates a Vitest `*.test.ts` when the change has a testable unit (e.g. `src/lib/` logic). The discipline reduces to keeping `docs/` and — for changes that touch legal pages — `private:docs/legal-status.md` honest.
 
 ## Running the checks locally
 

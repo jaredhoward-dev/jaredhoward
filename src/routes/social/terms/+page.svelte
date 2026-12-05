@@ -5,7 +5,7 @@
 	// Terms of Service URL for the "Jared Howard Social Publisher" developer
 	// apps (TikTok requires one; Google's OAuth consent screen accepts one).
 	// Linked from /social/privacy/ and the app listings, not from the nav.
-	// Changes go through docs/legal-status.md like the other legal pages.
+	// Changes go through private:docs/legal-status.md like the other legal pages.
 	const sections = [
 		{ id: 'what-it-is', label: '1. What it is' },
 		{ id: 'what-it-does', label: '2. What it does' },

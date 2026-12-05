@@ -466,4 +466,4 @@ Restyle in `app.css` — that keeps the whole site coherent. Editing markup in a
 page component is only for new content structure (a new section, a new card),
 not styling. Any layout/component change updates **this file** in the same
 change (repo rule), and if it touches a legal route's markup, run the
-`docs/legal-status.md` tracker too.
+`private:docs/legal-status.md` tracker too.

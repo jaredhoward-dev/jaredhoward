@@ -26,7 +26,7 @@ Under that posture, there is no exporter to audit. The audit confirms that postu
 
 3. **No localStorage / sessionStorage / cookie writes** that would constitute "data we hold about the user". Walk the `.svelte` files and `src/lib/`. None should write any identifier.
 
-4. **`docs/legal-status.md` tracker still reflects "no exporter needed".** Confirm the tracker hasn't been edited toward a "we promised an export" state without a matching policy or product change.
+4. **`private:docs/legal-status.md` tracker still reflects "no exporter needed".** Confirm the tracker hasn't been edited toward a "we promised an export" state without a matching policy or product change.
 
 ## Expected finding state
 
@@ -36,7 +36,7 @@ For this repo, the expected state is **clean — nothing to export, and the poli
 
 - **Critical** — the policy now promises an export endpoint but no exporter exists; or a data-collection endpoint exists but the policy is silent.
 - **High** — a form-handler / analytics tool now collects visitor data that would have to be exportable.
-- **Medium** — `docs/legal-status.md` says "launch gate" items are still open even though the policy claims they're done.
+- **Medium** — `private:docs/legal-status.md` says "launch gate" items are still open even though the policy claims they're done.
 - **Low** — undocumented intent on a borderline data point (e.g. a hidden `localStorage` key set by client JS).
 
 End with a **clean** section: the surfaces walked and confirmed still inert.

@@ -46,7 +46,7 @@ Walk the changed-files list. Slot each into one of these buckets — the bucket 
 | Interactive component / client logic in `src/lib/` or `+layout.svelte` (the View Transitions cross-fade) | The operator should have clicked through in `pnpm dev` and confirmed the behaviour on at least the affected page. If the change adds testable logic, Vitest coverage (`src/**/*.test.ts`) is expected. Flag a missing walkthrough note or missing test. |
 | `src/routes/**/+page.svelte`, `+layout.svelte`, `src/lib/components/*.svelte` | `pnpm build` + `pnpm check` must pass; if the change affects layout, the operator should have viewed the affected page. |
 | Non-legal route pages (`src/routes/services/`, `src/routes/cv/`, home) | `pnpm build` passes; no further verification needed unless the change adds interactive behaviour. |
-| `src/routes/{terms,privacy,refunds,contact}/+page.svelte` | **Cross-reference check is mandatory.** If a section was renumbered, every reference to that section (in the same file and across the other three legal pages) must still resolve. `docs/legal-status.md` § Maintenance rhythm flags this as a previous bug source. |
+| `src/routes/{terms,privacy,refunds,contact}/+page.svelte` | **Cross-reference check is mandatory.** If a section was renumbered, every reference to that section (in the same file and across the other three legal pages) must still resolve. `private:docs/legal-status.md` § Maintenance rhythm flags this as a previous bug source. |
 | `src/lib/site.ts` | `pnpm build` passes; if `url` or the nav changed, the operator should have walked the affected pages. |
 | `static/CNAME`, `static/cv.pdf`, `src/app.css` | No further verification beyond `pnpm build`. |
 | `.github/workflows/*.yml` | Workflow correctness is verified by running them — flag a `workflow_dispatch` smoke run if the change is non-trivial. |
@@ -57,7 +57,7 @@ Walk the changed-files list. Slot each into one of these buckets — the bucket 
 If the diff modifies `src/routes/{terms,privacy,refunds,contact}/+page.svelte`:
 
 - `grep` the four files for `§<old-section-number>` and check every match still resolves to a section that exists.
-- Read the surrounding paragraphs in `docs/legal-status.md` (look for "renumber" / "cross-reference" / a past round's fix) to understand the invariant.
+- Read the surrounding paragraphs in `private:docs/legal-status.md` (look for "renumber" / "cross-reference" / a past round's fix) to understand the invariant.
 
 If a renumber dropped a cross-reference, **flag as Critical** — that's the same bug class as commit `e75591b` ("Refunds §5 → Contact §6").
 

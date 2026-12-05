@@ -89,7 +89,7 @@ git diff --name-only <last-tag>..HEAD | awk -F/ '{print $1}' | sort -u
 Report:
 - **Commits since:** count + one-line summaries
 - **Top-level paths touched:** `src/`, `static/`, `docs/`, `.github/`, `.claude/`, root (single-line summary per)
-- **Legal-page changes:** explicit yes/no on `src/routes/{terms,privacy,refunds,contact}/+page.svelte` and `docs/legal-status.md`. If yes, surface as amber — the operator should re-skim `docs/legal-status.md` "Maintenance rhythm" before tagging.
+- **Legal-page changes:** explicit yes/no on `src/routes/{terms,privacy,refunds,contact}/+page.svelte` and `private:docs/legal-status.md`. If yes, surface as amber — the operator should re-skim `private:docs/legal-status.md` "Maintenance rhythm" before tagging.
 
 If `Commits since` is `0`, flag as red — there's nothing to release.
 
@@ -107,7 +107,7 @@ Non-zero either → amber. Don't block; just surface.
 #### 4b. Legal-status tracker hot items
 
 ```
-grep -c '\[ \] \*\*' docs/legal-status.md
+grep -c '\[ \] \*\*' "../$(basename -s .git "$(git remote get-url origin)")-private/docs/legal-status.md"
 ```
 
 If the tracker has open items in the "Launch gates" section that map to current legal-page commitments, surface those — they're hard blockers for "first paying subscriber", which a release tag implicitly says you're ready for.

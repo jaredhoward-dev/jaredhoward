@@ -9,7 +9,7 @@ Implement the task `$ARGUMENTS` with the project-specific `code-reviewer` agent 
 
 **Right fit:**
 
-- Edits to the four legal-page routes — `src/routes/terms/`, `src/routes/privacy/`, `src/routes/refunds/`, `src/routes/contact/` — or to `docs/legal-status.md`. These pages are pre-counsel-reviewed and have cross-reference invariants that a casual edit can break.
+- Edits to the four legal-page routes — `src/routes/terms/`, `src/routes/privacy/`, `src/routes/refunds/`, `src/routes/contact/` — or to `private:docs/legal-status.md`. These pages are pre-counsel-reviewed and have cross-reference invariants that a casual edit can break.
 - Changes that add, remove, or alter a third-party network call — even something as innocuous as an embedded video or a hosted font. These break the first-party commitment in the Privacy page (`src/routes/privacy/`) §4 and §8 and need explicit policy edits in the same diff.
 - Changes to `src/routes/+layout.svelte` (every page renders through it) or to the homepage services section in `src/routes/+page.svelte` (it has to stay aligned with Terms §1).
 - Changes to `static/CNAME`, the site `url` in `src/lib/site.ts`, or the toolchain/action pins in `.github/workflows/ci.yml` / `deploy.yml`.

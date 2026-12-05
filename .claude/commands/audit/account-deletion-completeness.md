@@ -12,7 +12,7 @@ The legal pages reflect this:
 
 - `src/routes/terms/+page.svelte` §4.4 commits to a future in-product cancellation control once a paid subscription product ships.
 - `src/routes/refunds/+page.svelte` §1 commits to the same.
-- `docs/legal-status.md` "Launch gates" lists both as hard blockers before the first paying subscriber.
+- `private:docs/legal-status.md` "Launch gates" lists both as hard blockers before the first paying subscriber.
 
 Under that posture, there is no `delete-account` handler to audit. The audit confirms that posture still holds — that no surface in this repo has quietly grown an account system or a user-state store.
 
@@ -25,7 +25,7 @@ Under that posture, there is no `delete-account` handler to audit. The audit con
 
 2. **Privacy policy still reflects "no accounts".** Read `src/routes/privacy/+page.svelte`. Confirm it does not promise a delete-account UI that doesn't exist. If it now claims "delete your account from Settings", that's a Critical — the policy promises what the product doesn't have.
 
-3. **Launch gates still flagged in `docs/legal-status.md`.** The tracker should still list:
+3. **Launch gates still flagged in `private:docs/legal-status.md`.** The tracker should still list:
    - "In-product cancellation control" as not yet built.
    - "Pre-charge auto-renewal disclosure UX" as not yet built.
    - "Automated annual-renewal reminder email" as not yet built.
@@ -42,11 +42,11 @@ For this repo, the expected state is **clean — no accounts, no exporter, no de
 ## Report
 
 - **Critical** — the policy now promises an in-product cancellation / account-deletion UI but no such surface exists; or an account surface exists but the policy is silent.
-- **High** — `docs/legal-status.md` has been edited to claim a launch gate is met when the in-tree product doesn't support it.
+- **High** — `private:docs/legal-status.md` has been edited to claim a launch gate is met when the in-tree product doesn't support it.
 - **Medium** — third-party widget loaded that creates an addressable record but no deletion path is documented.
 - **Low** — undocumented intent on a borderline data point (e.g. a `localStorage` key that arguably constitutes account state).
 
-End with a **clean** section: "no accounts", "no auth", "no delete-account handler needed", "launch-gate status in `docs/legal-status.md`: still open per tracker".
+End with a **clean** section: "no accounts", "no auth", "no delete-account handler needed", "launch-gate status in `private:docs/legal-status.md`: still open per tracker".
 
 ## Delegate to
 
