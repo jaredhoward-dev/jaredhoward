@@ -23,16 +23,16 @@
     "test:scripts": "node scripts/check_root_scripts.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@sveltejs/adapter-static": "4.0.1",
-    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/kit": "3.5.2",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
-    "@types/node": "26.6.11",
-    "playwright": "1.65.2",
-    "svelte": "5.60.2",
-    "svelte-check": "4.7.9",
+    "@types/node": "26.6.12",
+    "playwright": "1.66.0",
+    "svelte": "5.61.0",
+    "svelte-check": "4.8.0",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "pnpm": {
