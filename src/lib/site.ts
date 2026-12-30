@@ -97,8 +97,8 @@ export const site = {
 			repo: 'https://github.com/jaredhoward-dev/feohledger',
 			url: 'https://feohledger.com',
 			blurb:
-				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API and a SvelteKit front end.',
-			tech: ['SvelteKit', 'FastAPI', 'Python', 'PostgreSQL'],
+				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API, with a SvelteKit web front end and a Flutter mobile app for iOS and Android.',
+			tech: ['SvelteKit', 'FastAPI', 'Python', 'PostgreSQL', 'Flutter'],
 			kind: 'Internal tools',
 			cardBlurb:
 				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API.',
