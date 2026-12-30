@@ -326,8 +326,8 @@ set in the card body rather than hung off the panel, so the card can clip its
 picture to its corners. The article carries `.prose-wide`: the grid runs the
 full page width while the paragraphs keep the 68ch measure, and the page has no
 right rail. The card list sits outside `.post-content` so the prose rules for
-lists, headings and links do not reach into the cards. The home page's cards
-are unchanged and still use the drawn panels. How each screenshot is made, and
+lists, headings and links do not reach into the cards. The home page's three
+cards show the same screenshots in their `.work-preview` panel (`.work-shot`). How each screenshot is made, and
 what may appear in one: [`work-screenshots.md`](work-screenshots.md).
 
 **The interior right rail (`SectionRail.svelte`, ≥1080px; every reading page
@@ -404,9 +404,10 @@ rail, so vertical scrolling never intersects them at all and they sat blank
 indefinitely. `RevealOptions.staticBelow` marks them revealed outright at those
 widths; the rail's affordance is the peeking next card and the progress track.
 
-`WorkThumb.svelte` draws the preview panels. They are **abstractions, not
-screenshots** — nothing on the page purports to show a real client site, and the
-`kind` badge labels what a project *is* rather than implying who it was for.
+A home card's preview panel shows the project's screenshot (`project.shot`, the
+same file `/work/` uses). `WorkThumb.svelte` draws the fallback panel for a
+project with no `shot`: an **abstraction, not a screenshot**. The `kind` badge
+labels what a project *is* rather than implying who it was for.
 
 ## Brand assets
 

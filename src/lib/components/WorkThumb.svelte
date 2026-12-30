@@ -5,8 +5,8 @@
 	// screenshots — hand-drawn SVG in the site's own palette, so nothing here
 	// misrepresents what a real client site or app looks like. Purely
 	// presentational: aria-hidden, and the card's heading carries the meaning.
-	// The home page's cards always use it; /work/ leads with a real screenshot
-	// (`project.shot`) and falls back to this only when a project has none.
+	// Both the home page's cards and /work/ lead with a real screenshot
+	// (`project.shot`) and fall back to this only when a project has none.
 	let { thumb }: { thumb: Project['thumb'] } = $props();
 </script>
 

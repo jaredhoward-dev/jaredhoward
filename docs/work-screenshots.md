@@ -5,8 +5,8 @@ Each card on `/work/` leads with a real screenshot of the project, stored as
 that project's `shot` (`src` + `alt`). A project without a `shot` falls back to
 its drawn `thumb` panel, so a missing picture is never a gap.
 
-The home page's three "Selected work" cards do not use these: they keep the
-drawn `WorkThumb` panels.
+The home page's three "Selected work" cards show the same files, cropped to
+that card's 3:2 panel from the top, with the same fallback.
 
 ## Rules
 

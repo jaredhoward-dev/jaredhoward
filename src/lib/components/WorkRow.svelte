@@ -79,7 +79,21 @@
 			<li class="work-item" data-reveal use:reveal={{ index: i, staticBelow: 720 }}>
 				<article class="work-card">
 					<div class="work-preview">
-						<WorkThumb thumb={project.thumb} />
+						{#if project.shot}
+							<!-- The same screenshot /work/ leads with. Lazy: this row sits
+							     below the hero on every viewport. -->
+							<img
+								class="work-shot"
+								src={project.shot.src}
+								alt={project.shot.alt}
+								width="1600"
+								height="1000"
+								loading="lazy"
+								decoding="async"
+							/>
+						{:else}
+							<WorkThumb thumb={project.thumb} />
+						{/if}
 						<span class="work-badge">{project.kind}</span>
 					</div>
 

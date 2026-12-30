@@ -75,6 +75,7 @@ export const site = {
 			kind: 'Mobile',
 			cardBlurb:
 				'Running, gym and nutrition app — Flutter on iOS and Android with native watch companions.',
+			featured: true,
 			shot: {
 				src: '/work/threkir.webp',
 				alt: 'The Threkir home page: the headline “Plan routes. Track runs. Analyse everything.” above a run shown on a map.'
@@ -108,6 +109,7 @@ export const site = {
 			kind: 'Water modelling',
 			cardBlurb:
 				'Daily catchment water-balance model — farms, dams, irrigation demand and environmental-flow checks, in the browser.',
+			featured: true,
 			shot: {
 				src: '/work/ic-wbt.webp',
 				alt: 'The IC-WBT home page: “Every drop in the catchment, accounted for” beside a cut-away illustration of a river catchment.'
@@ -156,7 +158,6 @@ export const site = {
 			kind: 'E-commerce',
 			cardBlurb:
 				'E-commerce site for a design studio — gallery, checkout and an owner-managed CMS, serverless on AWS.',
-			featured: true,
 			shot: {
 				src: '/work/meryl-green-designs.webp',
 				alt: 'The Meryl Green Designs home page: “Inspired by Nature” over a photograph of a tree in the African bush.'
@@ -202,7 +203,6 @@ export const site = {
 			kind: 'Developer tooling',
 			cardBlurb:
 				'Self-hosted test-reporting dashboard — ingests Cypress, Playwright, Jest and pytest results with flaky-test detection.',
-			featured: true,
 			shot: {
 				src: '/work/flakey.webp',
 				alt: 'The Flakey flaky-tests page with demo data: summary tiles, a high-risk list, and a table of tests with flake rates and pass/fail timelines.'
