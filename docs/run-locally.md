@@ -44,6 +44,10 @@ real dependency tree (SvelteKit / Vite / Svelte, all devDependencies). CI runs
 `pnpm build:pdf`, and `pnpm test:e2e` (all in the one `Build` job, which is what
 the required `CI gate` check aggregates).
 
+## Refreshing the Work page screenshots
+
+`pnpm capture:work` re-screenshots the live project sites into `static/work/`. It is a manual step, not part of any gate; the projects captured from a local run are redone by hand. See [`work-screenshots.md`](work-screenshots.md).
+
 ## What each gate can and cannot see
 
 Worth knowing before trusting a green run, because the boundary is where three

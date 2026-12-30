@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { site } from '#lib/site.ts';
-	import SectionRail from '#lib/components/SectionRail.svelte';
 	import WorkThumb from '#lib/components/WorkThumb.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 
@@ -9,21 +8,17 @@
 	// `blurb` and full `tech` list are actually rendered — the home cards use
 	// the short `cardBlurb` and the first three technologies only.
 	//
-	// It also gives the home page's "View all work" a destination. That link
-	// used to point at the GitHub profile, which promised "all work" and
-	// delivered a code host: off-site, and asking a small-business buyer to
-	// evaluate raw repositories.
+	// Each project is a card led by a real screenshot (`project.shot`); one
+	// with nothing honest to photograph keeps its drawn `thumb`. The first
+	// project in `site.projects` gets the wide lead card. The page runs the
+	// full width of the layout, so it carries no SectionRail: nine cards with
+	// their names in 22px type are their own index.
 	const slug = (name: string) =>
 		name
 			.toLowerCase()
 			.replace(/[^\w\s-]/g, '')
 			.trim()
 			.replace(/[\s_]+/g, '-');
-
-	const sections = site.projects.map((project) => ({
-		id: slug(project.name),
-		label: project.name
-	}));
 </script>
 
 <svelte:head>
@@ -34,7 +29,7 @@
 	/>
 </svelte:head>
 
-<article class="prose">
+<article class="prose prose-wide">
 	<header class="prose-header">
 		<h1>Work</h1>
 	</header>
@@ -46,55 +41,71 @@
 			mobile, water modelling, scientific computing, and a game engine — rather than one
 			narrow stack repeated for every project.
 		</p>
+	</div>
 
-		<ul class="work-entries">
-			{#each site.projects as project (project.repo)}
-				<li class="work-entry">
-					<div class="work-entry-preview">
+	<ul class="work-cards">
+		{#each site.projects as project, index (project.repo)}
+			<li class="work-showcase" class:work-showcase-lead={index === 0}>
+				<div class="work-showcase-media">
+					{#if project.shot}
+						<!-- Intrinsic size reserves the box before the file arrives, so
+						     the cards below never jump. Only the lead image is above
+						     the fold; the rest wait until they are scrolled near. -->
+						<img
+							src={project.shot.src}
+							alt={project.shot.alt}
+							width="1600"
+							height="1000"
+							loading={index === 0 ? 'eager' : 'lazy'}
+							decoding="async"
+						/>
+					{:else}
 						<WorkThumb thumb={project.thumb} />
-						<span class="work-badge">{project.kind}</span>
-					</div>
+					{/if}
+				</div>
 
-					<div class="work-entry-body">
-						<h2 id={slug(project.name)}>{project.name}</h2>
-						<p>{project.blurb}</p>
+				<div class="work-showcase-body">
+					<span class="work-kind">{project.kind}</span>
+					<h2 id={slug(project.name)}>{project.name}</h2>
+					<p>{project.blurb}</p>
 
-						<ul class="chips">
-							{#each project.tech as item (item)}
-								<li>{item}</li>
-							{/each}
-						</ul>
+					<ul class="chips">
+						{#each project.tech as item (item)}
+							<li>{item}</li>
+						{/each}
+					</ul>
 
-						<div class="work-entry-links">
+					<div class="work-showcase-links">
+						<a
+							class="card-link"
+							href={project.repo}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="{project.name} source on GitHub"
+						>
+							<Icon name="github" size={16} />
+							<span>Source</span>
+							<Icon name="arrow" size={15} class="icon-nudge" />
+						</a>
+						{#if project.url}
 							<a
-								class="card-link"
-								href={project.repo}
+								class="card-link card-link-quiet"
+								href={project.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								aria-label="{project.name} source on GitHub"
+								aria-label="Visit the {project.name} live site"
 							>
-								<Icon name="github" size={16} />
-								<span>Source</span>
-								<Icon name="arrow" size={15} class="icon-nudge" />
+								<span>Live site</span>
+								<Icon name="external" size={14} />
 							</a>
-							{#if project.url}
-								<a
-									class="card-link card-link-quiet"
-									href={project.url}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Visit the {project.name} live site"
-								>
-									<span>Live site</span>
-									<Icon name="external" size={14} />
-								</a>
-							{/if}
-						</div>
+						{/if}
 					</div>
-				</li>
-			{/each}
-		</ul>
+				</div>
+			</li>
+		{/each}
+	</ul>
 
+	<div class="post-content">
 		<hr />
 
 		<p>
@@ -103,5 +114,3 @@
 		</p>
 	</div>
 </article>
-
-<SectionRail {sections} label="Projects" />

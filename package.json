@@ -13,6 +13,8 @@
     "//-- build --": "Production static build → ./build (adapter-static, full prerender), then build:pdf renders build/cv.pdf from the built /cv/ page (needs `pnpm exec playwright install chromium` once). deploy.yml runs both before uploading to GitHub Pages.",
     "build": "vite build",
     "build:pdf": "node scripts/generate_cv_pdf.mjs",
+    "//-- assets --": "capture:work re-screenshots the live project sites into static/work/*.webp for the /work/ cards (scripts/capture_work_shots.mjs; needs network, `pnpm exec playwright install chromium` once and ImageMagick 7). Run by hand, never in CI; see docs/work-screenshots.md.",
+    "capture:work": "node scripts/capture_work_shots.mjs",
     "//-- check --": "Type + Svelte diagnostics. svelte-kit sync first so generated types (.svelte-kit/) exist.",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",

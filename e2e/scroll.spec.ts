@@ -17,9 +17,12 @@ import { test, expect, type Page } from '@playwright/test';
 // scrolling made progress. So that is what this asserts, and it is why the
 // rail pages are covered at the widths where the rail is actually mounted.
 
-/** Every route carrying a SectionRail. The rail only mounts at >= 1080px. */
+/**
+ * Every route carrying a SectionRail. The rail only mounts at >= 1080px.
+ * /work/ had one when this bug shipped; it is now a full-width card grid with
+ * no rail, and its own scroll check lives in work.spec.ts.
+ */
 const RAIL_ROUTES = [
-	'/work/',
 	'/services/',
 	'/cv/',
 	'/capabilities/',
@@ -94,7 +97,7 @@ test.describe('scrolling makes progress', () => {
 	}
 
 	test('/work/ below the rail breakpoint still scrolls (control)', async ({ page }) => {
-		// The rail is not mounted here, so this isolates the rail as the cause
+		// No rail is mounted here, so this isolates the rail as the cause
 		// whenever the tests above fail: if this one fails too, the problem is
 		// something else entirely.
 		await page.setViewportSize({ width: 900, height: 900 });

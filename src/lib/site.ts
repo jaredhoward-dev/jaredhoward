@@ -25,7 +25,17 @@ export interface Project {
 	cardBlurb: string;
 	/** Surfaced in the home page's "Selected work" trio. */
 	featured?: boolean;
-	/** Decorative preview-panel treatment (see .work-thumb-* in app.css). */
+	/**
+	 * Real screenshot shown on the /work/ card: a 16:10 file under
+	 * `static/work/`, with alt text saying what the picture shows. Optional: a
+	 * project with nothing honest to photograph falls back to its drawn `thumb`.
+	 * How each file is made: docs/work-screenshots.md.
+	 */
+	shot?: { src: string; alt: string };
+	/**
+	 * Drawn preview-panel treatment (see .thumb-* in app.css). The home page's
+	 * cards always use it; /work/ uses it only when there is no `shot`.
+	 */
 	thumb: 'analytics' | 'storefront' | 'ledger' | 'mobile' | 'terminal' | 'engine';
 }
 
@@ -65,6 +75,10 @@ export const site = {
 			kind: 'Mobile',
 			cardBlurb:
 				'Running, gym and nutrition app — Flutter on iOS and Android with native watch companions.',
+			shot: {
+				src: '/work/threkir.webp',
+				alt: 'The Threkir home page: the headline “Plan routes. Track runs. Analyse everything.” above a run shown on a map.'
+			},
 			thumb: 'mobile'
 		},
 		{
@@ -78,6 +92,10 @@ export const site = {
 			cardBlurb:
 				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API.',
 			featured: true,
+			shot: {
+				src: '/work/feohledger.webp',
+				alt: 'The FeohLedger home page: “AP automation your finance team will actually use” beside a sample invoice ready for review.'
+			},
 			thumb: 'ledger'
 		},
 		{
@@ -90,6 +108,10 @@ export const site = {
 			kind: 'Water modelling',
 			cardBlurb:
 				'Daily catchment water-balance model — farms, dams, irrigation demand and environmental-flow checks, in the browser.',
+			shot: {
+				src: '/work/ic-wbt.webp',
+				alt: 'The IC-WBT home page: “Every drop in the catchment, accounted for” beside a cut-away illustration of a river catchment.'
+			},
 			thumb: 'analytics'
 		},
 		{
@@ -102,6 +124,10 @@ export const site = {
 			kind: 'Water modelling',
 			cardBlurb:
 				'Checks observed river flows against Environmental Water Requirements on a map; loaded files stay in the browser.',
+			shot: {
+				src: '/work/ewr-compliance.webp',
+				alt: 'EWR Compliance with sample data: a map of catchments, rivers and flow gauges beside a chart of observed flow against the monthly requirement.'
+			},
 			thumb: 'analytics'
 		},
 		{
@@ -114,6 +140,10 @@ export const site = {
 			kind: 'Small-business site',
 			cardBlurb:
 				'Website for a nutrition coaching business — a fast static site with a booking form, no cookies or trackers, on AWS.',
+			shot: {
+				src: '/work/viva-vere.webp',
+				alt: 'The Viva Vere home page: “Nourish your body with clarity, rhythm, and steady balance” above its coaching programmes.'
+			},
 			thumb: 'storefront'
 		},
 		{
@@ -127,6 +157,10 @@ export const site = {
 			cardBlurb:
 				'E-commerce site for a design studio — gallery, checkout and an owner-managed CMS, serverless on AWS.',
 			featured: true,
+			shot: {
+				src: '/work/meryl-green-designs.webp',
+				alt: 'The Meryl Green Designs home page: “Inspired by Nature” over a photograph of a tree in the African bush.'
+			},
 			thumb: 'storefront'
 		},
 		{
@@ -138,6 +172,10 @@ export const site = {
 			kind: 'Scientific computing',
 			cardBlurb:
 				'Disaggregates monthly streamflow into daily flows — a Python port of a legacy Delphi hydrology model.',
+			shot: {
+				src: '/work/disag.webp',
+				alt: 'The disag desktop window after a run on example data: input and output files, the chosen method, and “48 months written”.'
+			},
 			thumb: 'terminal'
 		},
 		{
@@ -149,6 +187,10 @@ export const site = {
 			kind: 'Game engine',
 			cardBlurb:
 				'Mobile-first RTS/FPS hybrid — pre-production design plus a custom Rust game engine.',
+			shot: {
+				src: '/work/going-dark.webp',
+				alt: 'A frame rendered by the Going Dark engine: a first-person view of a night battlefield with sandbags, pines and a bunker, under the “Going Dark” prompt.'
+			},
 			thumb: 'engine'
 		},
 		{
@@ -161,6 +203,10 @@ export const site = {
 			cardBlurb:
 				'Self-hosted test-reporting dashboard — ingests Cypress, Playwright, Jest and pytest results with flaky-test detection.',
 			featured: true,
+			shot: {
+				src: '/work/flakey.webp',
+				alt: 'The Flakey flaky-tests page with demo data: 41 flaky tests across 30 runs, each with its flake rate and a pass/fail timeline.'
+			},
 			thumb: 'analytics'
 		}
 	] satisfies Project[],
