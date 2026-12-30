@@ -78,6 +78,9 @@ describe('site metadata', () => {
 		for (const project of featured) {
 			expect(site.projects).toContain(project);
 		}
+		// The trio is the top of the /work/ order, so the two pages lead with
+		// the same projects.
+		expect(featured).toEqual(site.projects.slice(0, 3));
 	});
 
 	it('exposes a /work/ route for the projects the home page does not feature', () => {

@@ -5,6 +5,37 @@ import { test, expect } from '@playwright/test';
 // Vitest: whether the pictures actually load from the built site, whether the
 // lead card spans the row, whether the grid collapses on a phone.
 
+test.describe('home page selected work', () => {
+	test('the three cards lead /work/ and show screenshots that loaded', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 900 });
+		await page.goto('/work/', { waitUntil: 'networkidle' });
+		const leading = (await page.locator('.work-showcase h2').allTextContents()).slice(0, 3);
+
+		await page.goto('/', { waitUntil: 'networkidle' });
+		const cards = page.locator('.work-card');
+		await expect(cards).toHaveCount(3);
+		expect(await cards.locator('h3').allTextContents()).toEqual(leading);
+
+		for (let i = 0; i < 3; i++) {
+			const img = cards.nth(i).locator('.work-preview img');
+			// Lazy: bring it into view and wait for real pixels (a 404 leaves 0).
+			await img.scrollIntoViewIfNeeded();
+			await expect
+				.poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0)), {
+					message: `${leading[i]}: screenshot did not load`
+				})
+				.toBeGreaterThan(0);
+			// Fills the panel rather than sitting at its intrinsic size.
+			const [panel, picture] = await Promise.all([
+				cards.nth(i).locator('.work-preview').boundingBox(),
+				img.boundingBox()
+			]);
+			expect(Math.abs(panel!.width - picture!.width)).toBeLessThan(4);
+			expect(Math.abs(panel!.height - picture!.height)).toBeLessThan(4);
+		}
+	});
+});
+
 test.describe('/work/ showcase cards', () => {
 	test('every card shows a picture that actually loaded', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
