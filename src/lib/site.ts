@@ -126,7 +126,7 @@ export const site = {
 				'Checks observed river flows against Environmental Water Requirements on a map; loaded files stay in the browser.',
 			shot: {
 				src: '/work/ewr-compliance.webp',
-				alt: 'EWR Compliance with sample data: a map of catchments, rivers and flow gauges beside a chart of observed flow against the monthly requirement.'
+				alt: 'EWR Compliance with invented sample data: a schematic map of sample nodes beside a chart of observed flow against the monthly requirement.'
 			},
 			thumb: 'analytics'
 		},
@@ -205,7 +205,7 @@ export const site = {
 			featured: true,
 			shot: {
 				src: '/work/flakey.webp',
-				alt: 'The Flakey flaky-tests page with demo data: 41 flaky tests across 30 runs, each with its flake rate and a pass/fail timeline.'
+				alt: 'The Flakey flaky-tests page with demo data: summary tiles, a high-risk list, and a table of tests with flake rates and pass/fail timelines.'
 			},
 			thumb: 'analytics'
 		}

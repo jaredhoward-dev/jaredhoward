@@ -10,10 +10,13 @@ drawn `WorkThumb` panels.
 
 ## Rules
 
-- **Only show what is already public.** A live public page, or a local run on
-  the seed, sample or demo data committed in that project's public repo. Never
-  real client data, a signed-in production account, or anything from a private
-  repo.
+- **Mock data only.** A live public page as any visitor sees it, or a local run
+  on the seed, sample or demo data committed in that project's public repo.
+  Never real client data, a signed-in production account, or anything from a
+  private repo. Real third-party data counts too, public or not: map layers,
+  gauge locations, company or product names. Stub or rename it for the capture.
+- **Read every word in the frame** before committing a capture, and list where
+  each name and number comes from.
 - **No consent banners, dev overlays or error toasts** in the frame.
 - **Alt text says what the picture shows**, not just "screenshot".
 - Files are first-party static assets, so they do not touch the Privacy page's
@@ -52,10 +55,10 @@ magick <capture>.png -resize 1600x1000 -quality 82 static/work/<slug>.webp
 
 | Slug | What the picture is | How it was made |
 |---|---|---|
-| `ewr-compliance` | The "Map and compliance" view with one node selected. The live site is behind an invite-only sign-in. | `pnpm data:sample` (the synthetic fixtures in that repo), then `pnpm dev`; no sign-in exists locally. The catchment outlines, rivers and gauge markers are the public DWS layers the app loads live, with their attribution line in frame. |
+| `ewr-compliance` | The "Map and compliance" view with one node selected. The live site is behind an invite-only sign-in. | `pnpm data:sample` (the synthetic fixtures in that repo), then `pnpm dev`; no sign-in exists locally. Nothing real is drawn: the capture answers the app's live map-layer requests with the invented geometry its e2e suite uses, swaps the committed rivers file for that suite's made-up line, and hides the map's source credit line, since none of those sources is in the frame. That is why the map is a few dots in a box. |
 | `disag` | The Tkinter window after a run, with its result dialog. | `python3 -m disag` on `examples/method1_demo` under a headless display, captured with `magick import`. The window has no title bar because that display has no window manager; the dialog was moved beside the main window so both are readable. |
 | `going-dark` | A frame rendered by the engine: the first-person view on the teaching mission. | The repo's offscreen harness (`cargo run --release -p gonedark-viz-runner`), with its render size raised from 512x512 to 1920x1200 for the capture only. |
-| `flakey` | The Flaky tests page for the seeded demo organisation. | `docker compose up` for Postgres, the repo's seed script, backend and frontend dev servers, signed in with the README's demo login. Counts and "4h ago" times come from the seed and change on each run. |
+| `flakey` | The Flaky tests page for the seeded demo organisation. | `docker compose up` for Postgres, the repo's seed script, backend and frontend dev servers, signed in with the README's demo login. One seeded suite was renamed to `checkout-e2e` for the capture so every name in frame is plainly generic. Counts and "5h ago" times come from the seed and change on each run. |
 
 Capture at 1280x800 with a device scale factor of 2 so the picture stays sharp
 on the wide lead card.
