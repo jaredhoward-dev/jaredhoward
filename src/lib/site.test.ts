@@ -2,9 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site } from './site';
+import { site, type Project } from './site';
 
 const routesDir = resolve(dirname(fileURLToPath(import.meta.url)), '../routes');
+const staticDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../static');
 
 describe('site metadata', () => {
 	it('has an https apex URL with no trailing slash', () => {
@@ -108,6 +109,24 @@ describe('site metadata', () => {
 			expect(project.tech.length).toBeGreaterThanOrEqual(3);
 			expect(treatments).toContain(project.thumb);
 		}
+	});
+
+	it('points every /work/ screenshot at a committed file, with alt text', () => {
+		const shots = (site.projects as readonly Project[]).flatMap((project) =>
+			project.shot ? [project.shot] : []
+		);
+		// The page is built around them: if this drops to zero the cards have
+		// silently gone back to drawings.
+		expect(shots.length).toBeGreaterThan(0);
+		for (const shot of shots) {
+			expect(shot.src).toMatch(/^\/work\/[a-z0-9-]+\.webp$/);
+			const file = resolve(staticDir, `.${shot.src}`);
+			expect(existsSync(file), `${shot.src} has no file at ${file}`).toBe(true);
+			// Says what the picture shows; "screenshot" alone would not.
+			expect(shot.alt.length).toBeGreaterThan(30);
+		}
+		// One file per project: a copy-pasted src would show the wrong product.
+		expect(new Set(shots.map((shot) => shot.src)).size).toBe(shots.length);
 	});
 
 	it('features exactly the three projects the landing-page work row shows', () => {

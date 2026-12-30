@@ -315,10 +315,23 @@ reordering that array is the only way to reorder `/work/`, and `featured`
 selects the home trio without affecting either page's order. It also
 gives the home page's "View all work" a destination — that link used to point at
 the GitHub profile, which promised a curated set and delivered a code host,
-off-site. Entries reuse `WorkThumb` and `.work-badge`; note the badge hangs 14px
-below its panel by design, so `.work-entry-preview` must not clip.
+off-site.
 
-**The interior right rail (`SectionRail.svelte`, ≥1080px).** The reading column
+`/work/` is a grid of **showcase cards** (`.work-cards` > `.work-showcase`), each
+led by a real 16:10 screenshot from `static/work/` (`project.shot`; a project
+without one falls back to its drawn `WorkThumb`). One column, two from 760px,
+and from 900px the first project is a side-by-side lead card spanning the row
+(`.work-showcase-lead`). The kind label is `.work-kind`, the home badge's look
+set in the card body rather than hung off the panel, so the card can clip its
+picture to its corners. The article carries `.prose-wide`: the grid runs the
+full page width while the paragraphs keep the 68ch measure, and the page has no
+right rail. The card list sits outside `.post-content` so the prose rules for
+lists, headings and links do not reach into the cards. The home page's cards
+are unchanged and still use the drawn panels. How each screenshot is made, and
+what may appear in one: [`work-screenshots.md`](work-screenshots.md).
+
+**The interior right rail (`SectionRail.svelte`, ≥1080px; every reading page
+except `/work/`, whose card grid fills the width).** The reading column
 is 68ch inside a 1280px page, which left ~450px of dead field down the right of
 every interior route — read as a failed load rather than as air, because the
 footer card below spanned the full width and retroactively announced the page
