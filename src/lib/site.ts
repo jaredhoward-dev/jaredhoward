@@ -68,31 +68,6 @@ export const site = {
 			thumb: 'mobile'
 		},
 		{
-			name: 'Flakey',
-			repo: 'https://github.com/jaredhoward-dev/project-flakey',
-			blurb:
-				'Self-hosted, CI-agnostic test-reporting dashboard — ingests Cypress, Playwright, Jest, and pytest results with flaky-test detection and multi-tenant Postgres row-level security.',
-			tech: ['SvelteKit', 'TypeScript', 'Node', 'PostgreSQL', 'Docker'],
-			kind: 'Developer tooling',
-			cardBlurb:
-				'Self-hosted test-reporting dashboard — ingests Cypress, Playwright, Jest and pytest results with flaky-test detection.',
-			featured: true,
-			thumb: 'analytics'
-		},
-		{
-			name: 'Meryl Green Designs',
-			repo: 'https://github.com/jaredhoward-dev/meryl-green-designs',
-			url: 'https://merylgreendesigns.com',
-			blurb:
-				'E-commerce site for a design studio — gallery, PayFast checkout, and an owner-managed CMS. Serverless on AWS, provisioned end-to-end with Terraform.',
-			tech: ['SvelteKit', 'Hono', 'AWS Lambda', 'Sanity CMS', 'Terraform'],
-			kind: 'E-commerce',
-			cardBlurb:
-				'E-commerce site for a design studio — gallery, checkout and an owner-managed CMS, serverless on AWS.',
-			featured: true,
-			thumb: 'storefront'
-		},
-		{
 			name: 'FeohLedger',
 			repo: 'https://github.com/jaredhoward-dev/feohledger',
 			url: 'https://feohledger.com',
@@ -104,18 +79,6 @@ export const site = {
 				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API.',
 			featured: true,
 			thumb: 'ledger'
-		},
-		{
-			name: 'Viva Vere',
-			repo: 'https://github.com/jaredhoward-dev/vivavere',
-			url: 'https://vivavere.com',
-			blurb:
-				'Website for a nutrition coaching business — a prerendered static site whose booking form emails each request through a single serverless function, with no accounts, cookies or third-party scripts. Hosted on AWS behind CloudFront, provisioned with Terraform.',
-			tech: ['SvelteKit', 'Tailwind CSS', 'AWS Lambda', 'Amazon SES', 'CloudFront', 'Terraform'],
-			kind: 'Small-business site',
-			cardBlurb:
-				'Website for a nutrition coaching business — a fast static site with a booking form, no cookies or trackers, on AWS.',
-			thumb: 'storefront'
 		},
 		{
 			name: 'IC-WBT',
@@ -142,6 +105,31 @@ export const site = {
 			thumb: 'analytics'
 		},
 		{
+			name: 'Viva Vere',
+			repo: 'https://github.com/jaredhoward-dev/vivavere',
+			url: 'https://vivavere.com',
+			blurb:
+				'Website for a nutrition coaching business — a prerendered static site whose booking form emails each request through a single serverless function, with no accounts, cookies or third-party scripts. Hosted on AWS behind CloudFront, provisioned with Terraform.',
+			tech: ['SvelteKit', 'Tailwind CSS', 'AWS Lambda', 'Amazon SES', 'CloudFront', 'Terraform'],
+			kind: 'Small-business site',
+			cardBlurb:
+				'Website for a nutrition coaching business — a fast static site with a booking form, no cookies or trackers, on AWS.',
+			thumb: 'storefront'
+		},
+		{
+			name: 'Meryl Green Designs',
+			repo: 'https://github.com/jaredhoward-dev/meryl-green-designs',
+			url: 'https://merylgreendesigns.com',
+			blurb:
+				'E-commerce site for a design studio — gallery, PayFast checkout, and an owner-managed CMS. Serverless on AWS, provisioned end-to-end with Terraform.',
+			tech: ['SvelteKit', 'Hono', 'AWS Lambda', 'Sanity CMS', 'Terraform'],
+			kind: 'E-commerce',
+			cardBlurb:
+				'E-commerce site for a design studio — gallery, checkout and an owner-managed CMS, serverless on AWS.',
+			featured: true,
+			thumb: 'storefront'
+		},
+		{
 			name: 'disag',
 			repo: 'https://github.com/jaredhoward-dev/project-disag',
 			blurb:
@@ -162,6 +150,18 @@ export const site = {
 			cardBlurb:
 				'Mobile-first RTS/FPS hybrid — pre-production design plus a custom Rust game engine.',
 			thumb: 'engine'
+		},
+		{
+			name: 'Flakey',
+			repo: 'https://github.com/jaredhoward-dev/project-flakey',
+			blurb:
+				'Self-hosted, CI-agnostic test-reporting dashboard — ingests Cypress, Playwright, Jest, and pytest results with flaky-test detection and multi-tenant Postgres row-level security.',
+			tech: ['SvelteKit', 'TypeScript', 'Node', 'PostgreSQL', 'Docker'],
+			kind: 'Developer tooling',
+			cardBlurb:
+				'Self-hosted test-reporting dashboard — ingests Cypress, Playwright, Jest and pytest results with flaky-test detection.',
+			featured: true,
+			thumb: 'analytics'
 		}
 	] satisfies Project[],
 
