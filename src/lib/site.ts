@@ -56,7 +56,7 @@ export const site = {
 	// page's "Selected work" trio, in this same order.
 	projects: [
 		{
-			name: 'Cross-platform fitness app',
+			name: 'Threkir',
 			repo: 'https://github.com/jaredhoward-dev/threkir',
 			url: 'https://threkir.com',
 			blurb:
@@ -97,13 +97,25 @@ export const site = {
 			repo: 'https://github.com/jaredhoward-dev/feohledger',
 			url: 'https://feohledger.com',
 			blurb:
-				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API and a SvelteKit front end.',
-			tech: ['SvelteKit', 'FastAPI', 'Python', 'PostgreSQL'],
+				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API, with a SvelteKit web front end and a Flutter mobile app for iOS and Android.',
+			tech: ['SvelteKit', 'FastAPI', 'Python', 'PostgreSQL', 'Flutter'],
 			kind: 'Internal tools',
 			cardBlurb:
 				'Full-stack accounts-payable app — multi-tenant invoice intake and approvals behind a Python API.',
 			featured: true,
 			thumb: 'ledger'
+		},
+		{
+			name: 'Viva Vere',
+			repo: 'https://github.com/jaredhoward-dev/vivavere',
+			url: 'https://vivavere.com',
+			blurb:
+				'Website for a nutrition coaching business — a prerendered static site whose booking form emails each request through a single serverless function, with no accounts, cookies or third-party scripts. Hosted on AWS behind CloudFront, provisioned with Terraform.',
+			tech: ['SvelteKit', 'Tailwind CSS', 'AWS Lambda', 'Amazon SES', 'CloudFront', 'Terraform'],
+			kind: 'Small-business site',
+			cardBlurb:
+				'Website for a nutrition coaching business — a fast static site with a booking form, no cookies or trackers, on AWS.',
+			thumb: 'storefront'
 		},
 		{
 			name: 'IC-WBT',

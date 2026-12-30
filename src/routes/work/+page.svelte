@@ -30,7 +30,7 @@
 	<title>Work | Jared Howard</title>
 	<meta
 		name="description"
-		content="Public projects by Jared Howard — test tooling, e-commerce, internal tools, mobile, water modelling, scientific computing and a game engine."
+		content="Public projects by Jared Howard — test tooling, e-commerce, small-business sites, internal tools, mobile, water modelling, scientific computing and a game engine."
 	/>
 </svelte:head>
 
@@ -42,9 +42,9 @@
 	<div class="post-content">
 		<p>
 			Public projects, each with its source on GitHub. They span the range I actually work
-			across — test tooling and CI, e-commerce, internal business apps, mobile, water
-			modelling, scientific computing, and a game engine — rather than one narrow stack
-			repeated eight times.
+			across — test tooling and CI, e-commerce, small-business sites, internal business apps,
+			mobile, water modelling, scientific computing, and a game engine — rather than one
+			narrow stack repeated for every project.
 		</p>
 
 		<ul class="work-entries">
